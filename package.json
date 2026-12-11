@@ -1,5 +1,5 @@
 {
-  "name": "slack-github-action",
+  "name": "@step-security/slack-github-action",
   "version": "4.0.0",
   "private": true,
   "description": "The official Slack GitHub Action. Use this to send data into your Slack workspace",
@@ -30,13 +30,14 @@
     "workflow"
   ],
   "author": "step-security",
+  "publisher": "step-security",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/step-security/slack-github-action/issues"
   },
   "engines": {
-    "node": ">=24.11.0",
-    "npm": ">=11.6.1"
+    "node": ">=24",
+    "npm": ">=11"
   },
   "homepage": "https://github.com/step-security/slack-github-action#readme",
   "dependencies": {
@@ -45,7 +46,7 @@
     "@slack/logger": "^5.0.0",
     "@slack/web-api": "^8.0.0",
     "@slack/webhook": "^8.0.0",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "flat": "^6.0.1",
     "js-yaml": "^5.2.1",
     "markup-js": "^1.5.21",
