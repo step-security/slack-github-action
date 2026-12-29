@@ -12,13 +12,12 @@
   "type": "module",
   "scripts": {
     "build": "ncc build src/index.js --license licenses.txt --source-map",
-    "changeset": "npx @changesets/cli",
     "check": "tsc --noemit --project ./jsconfig.json",
     "dev": "act public --eventpath .github/resources/.actions/event.json --secret-file .github/resources/.env --platform ubuntu-latest=node:24 --container-architecture linux/amd64",
-    "docs": "TAG=\"v$(npm pkg get version | jq -r)\" && grep -rl 'step-security/slack-github-action@v' ./docs ./example-workflows | xargs sed -i \"s|step-security/slack-github-action@v.*|step-security/slack-github-action@${TAG}|g\" && grep -rl 'step-security/slack-github-action/cli@v' ./docs ./example-workflows | xargs sed -i \"s|step-security/slack-github-action/cli@v.*|step-security/slack-github-action/cli@${TAG}|g\"",    "lint": "biome check",
+    "docs": "TAG=\"v$(npm pkg get version | jq -r)\" && grep -rl 'step-security/slack-github-action@v' ./docs ./example-workflows | xargs sed -i \"s|step-security/slack-github-action@v.*|step-security/slack-github-action@${TAG}|g\" && grep -rl 'step-security/slack-github-action/cli@v' ./docs ./example-workflows | xargs sed -i \"s|step-security/slack-github-action/cli@v.*|step-security/slack-github-action/cli@${TAG}|g\"",
+    "lint": "biome check",
     "lint:fix": "biome check --write",
-    "test": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=test/coverage.txt test/*.spec.js",
-    "version": "npm run changeset version && npm install && npm run docs"
+    "test": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=test/coverage.txt test/*.spec.js"
   },
   "repository": {
     "type": "git",
