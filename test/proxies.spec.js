@@ -41,9 +41,6 @@ describe("proxies", () => {
       );
     });
 
-    /**
-     * @see {@link https://github.com/slackapi/slack-github-action/pull/675}
-     */
     it("sends form data through the proxy as a multipart body", async () => {
       const received = {};
       const server = http.createServer((req, res) => {

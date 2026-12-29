@@ -37,7 +37,7 @@ describe("send", () => {
     });
 
     it("token", async () => {
-      process.env.SLACK_WEBHOOK_URL = "https://example.com"; // https://github.com/slackapi/slack-github-action/issues/373
+      process.env.SLACK_WEBHOOK_URL = "https://example.com";
       mocks.calls.mock.mockImplementation(async () => ({ ok: true }));
       mocks.inputs.set("method", "chat.postMessage");
       mocks.inputs.set("token", "xoxb-example");
@@ -55,7 +55,7 @@ describe("send", () => {
     });
 
     it("incoming webhook", async () => {
-      process.env.SLACK_TOKEN = "xoxb-example"; // https://github.com/slackapi/slack-github-action/issues/373
+      process.env.SLACK_TOKEN = "xoxb-example";
       mocks.inputs.set("webhook", "https://hooks.slack.com");
       mocks.inputs.set("webhook-type", "incoming-webhook");
       mocks.inputs.set("payload", '"text": "hello"');

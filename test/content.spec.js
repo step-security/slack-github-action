@@ -77,9 +77,6 @@ describe("content", () => {
       assert.deepEqual(config.content.values, expected);
     });
 
-    /**
-     * @see {@link https://github.com/slackapi/slack-github-action/issues/637}
-     */
     it("parses multiline YAML from the input payload", async () => {
       mocks.inputs.set(
         "payload",
@@ -236,9 +233,6 @@ describe("content", () => {
       assert.deepEqual(config.content.values, expected);
     });
 
-    /**
-     * @see {@link https://github.com/slackapi/slack-github-action/issues/203}
-     */
     it("templatizes variables with missing variables", async () => {
       // biome-ignore-start lint/suspicious/noTemplateCurlyInString: GitHub Action YAML variable syntax
       mocks.inputs.set(
@@ -553,9 +547,6 @@ describe("content", () => {
       assert.deepEqual(config.content.values, expected);
     });
 
-    /**
-     * @see {@link https://github.com/slackapi/slack-github-action/issues/203}
-     */
     it("templatizes variables with missing variables", async () => {
       mocks.inputs.set("payload-file-path", "example.json");
       mocks.files.set(

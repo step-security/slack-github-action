@@ -1,8 +1,6 @@
-[![StepSecurity Maintained Action](https://raw.githubusercontent.com/step-security/maintained-actions-assets/main/assets/maintained-action-banner.png)](https://docs.stepsecurity.io/actions/stepsecurity-maintained-actions)
-
 # Slack GitHub Action
 
-The Slack GitHub Action is for sending data to Slack and running commands.
+The GitHub Action for sending data to Slack and running commands.
 
 The Slack GitHub Action offers four different techniques for sending data to and interacting with Slack:
 
@@ -17,12 +15,6 @@ The Slack GitHub Action offers four different techniques for sending data to and
 
 We recommend using the latest version of this GitHub Action for the most recent updates and fixes.
 
-Changes are logged in the [release notes](https://github.com/slackapi/slack-github-action/releases) with migration guides available for updating from `@v1` to the [`@v2`](https://github.com/slackapi/slack-github-action/releases/tag/v2.0.0) and [`@v3`](https://github.com/slackapi/slack-github-action/releases/tag/v3.0.0) or [`@v4`](https://github.com/slackapi/slack-github-action/releases/tag/v4.0.0) releases.
-
 ## License
 
-This project is licensed under the [MIT license](https://github.com/slackapi/slack-github-action/blob/main/LICENSE).
-
-## Contributing
-
-All contributions are encouraged! Check out the [contributor's guide](https://github.com/slackapi/slack-github-action/blob/main/.github/contributing.md) to learn more.
+This project is licensed under the [MIT license](https://github.com/step-security/slack-github-action/blob/main/LICENSE).

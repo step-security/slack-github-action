@@ -203,7 +203,7 @@ describe("config", () => {
         new Config(mocks.core);
         assert.equal(stub.mock.callCount(), 1);
         const { name, version } = stub.mock.calls[0].arguments[0];
-        assert.equal(name, "@slack/slack-github-action");
+        assert.equal(name, "step-security/slack-github-action");
         assert.ok(version);
       } finally {
         Object.defineProperty(webapi, "addAppMetadata", original);
@@ -226,7 +226,7 @@ describe("config", () => {
         new Config(mocks.core);
         assert.equal(stub.mock.callCount(), 1);
         const { name, version } = stub.mock.calls[0].arguments[0];
-        assert.equal(name, "@slack/slack-github-action");
+        assert.equal(name, "step-security/slack-github-action");
         assert.ok(version);
       } finally {
         Object.defineProperty(webhook, "addAppMetadata", original);

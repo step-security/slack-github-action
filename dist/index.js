@@ -123101,7 +123101,7 @@ var dist = __nccwpck_require__(5105);
 // EXTERNAL MODULE: ./node_modules/@slack/webhook/dist/index.js
 var webhook_dist = __nccwpck_require__(4443);
 ;// ./package.json
-const package_namespaceObject = /*#__PURE__*/JSON.parse('{"UU":"slack-github-action","rE":"4.1.0"}');
+const package_namespaceObject = /*#__PURE__*/JSON.parse('{"UU":"step-security/slack-github-action","rE":"4.1.0"}');
 ;// external "node:fs"
 
 ;// external "node:path"

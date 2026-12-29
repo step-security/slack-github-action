@@ -62,7 +62,7 @@ The following outputs are returned with each of the techniques:
 This workflow uses incoming webhooks to post a plain text message.
 
 ```js reference
-https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_3_Slack_Incoming_Webhook/text.yml
+https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_3_Slack_Incoming_Webhook/text.yml
 ```
 
 </details>
@@ -73,7 +73,7 @@ https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Tech
 This workflow uses incoming webhooks to post a message with Block Kit.
 
 ```js reference
-https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_3_Slack_Incoming_Webhook/blocks.yml
+https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_3_Slack_Incoming_Webhook/blocks.yml
 ```
 
 </details>
@@ -86,13 +86,13 @@ This workflow uses file data when posting to an incoming webhook. It links to th
 Payload file being sent
 
 ```js reference
-https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_3_Slack_Incoming_Webhook/saved.data.json
+https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_3_Slack_Incoming_Webhook/saved.data.json
 ```
 
 ### Workflow 
 
 ```js reference
-https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_3_Slack_Incoming_Webhook/saved.gha.yml
+https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_3_Slack_Incoming_Webhook/saved.gha.yml
 ```
 
 </details>
