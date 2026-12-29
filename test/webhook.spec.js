@@ -14,25 +14,6 @@ describe("webhook", () => {
 
   describe("success", () => {
     it("sends the parsed payload to the provided webhook trigger", async () => {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      mocks.core.getInput
-        .withArgs("webhook")
-        .returns("https://hooks.slack.com");
-      mocks.core.getInput.withArgs("webhook-type").returns("webhook-trigger");
-      mocks.core.getInput.withArgs("payload").returns("drinks: coffee");
-      mocks.webhook.trigger.resolves({ ok: true });
-      try {
-        await send(mocks.core);
-        assert.equal(mocks.webhook.trigger.getCalls().length, 1);
-        assert.deepEqual(mocks.webhook.trigger.getCall(0).firstArg, {
-          drinks: "coffee",
-        });
-        assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-        assert.equal(mocks.core.setOutput.getCall(0).lastArg, true);
-        assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-        assert.equal(
-          mocks.core.setOutput.getCall(1).lastArg,
-=======
       mocks.inputs.set("webhook", "https://hooks.slack.com");
       mocks.inputs.set("webhook-type", "webhook-trigger");
       mocks.inputs.set("payload", "drinks: coffee");
@@ -51,7 +32,6 @@ describe("webhook", () => {
         );
         assert.equal(
           mocks.core.setOutput.mock.calls[1].arguments[1],
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
           JSON.stringify({ ok: true }),
         );
       } catch (err) {
@@ -61,25 +41,6 @@ describe("webhook", () => {
     });
 
     it("sends the parsed payload to the provided incoming webhook", async () => {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      mocks.core.getInput
-        .withArgs("webhook")
-        .returns("https://hooks.slack.com");
-      mocks.core.getInput.withArgs("webhook-type").returns("incoming-webhook");
-      mocks.core.getInput.withArgs("payload").returns("text: greetings");
-      mocks.webhook.incoming.resolves({ text: "ok" });
-      try {
-        await send(mocks.core);
-        assert.equal(mocks.webhook.incoming.getCalls().length, 1);
-        assert.deepEqual(mocks.webhook.incoming.getCall(0).firstArg, {
-          text: "greetings",
-        });
-        assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-        assert.equal(mocks.core.setOutput.getCall(0).lastArg, true);
-        assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-        assert.equal(
-          mocks.core.setOutput.getCall(1).lastArg,
-=======
       mocks.inputs.set("webhook", "https://hooks.slack.com");
       mocks.inputs.set("webhook-type", "incoming-webhook");
       mocks.inputs.set("payload", "text: greetings");
@@ -100,7 +61,6 @@ describe("webhook", () => {
         );
         assert.equal(
           mocks.core.setOutput.mock.calls[1].arguments[1],
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
           JSON.stringify("ok"),
         );
       } catch (err) {
@@ -158,17 +118,6 @@ describe("webhook", () => {
     });
 
     it("returns the failures from a webhook trigger", async () => {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      mocks.core.getBooleanInput.withArgs("errors").returns(true);
-      mocks.core.getInput
-        .withArgs("webhook")
-        .returns("https://hooks.slack.com");
-      mocks.core.getInput.withArgs("webhook-type").returns("webhook-trigger");
-      mocks.core.getInput.withArgs("payload").returns("drinks: coffee");
-      mocks.webhook.trigger.rejects(
-        new Error("An HTTP protocol error occurred"),
-      );
-=======
       mocks.booleanInputs.set("errors", true);
       mocks.inputs.set("webhook", "https://hooks.slack.com");
       mocks.inputs.set("webhook-type", "webhook-trigger");
@@ -176,7 +125,6 @@ describe("webhook", () => {
       mocks.webhook.trigger.mock.mockImplementation(async () => {
         throw new Error("An HTTP protocol error occurred");
       });
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       try {
         await send(mocks.core);
         assert.fail();
@@ -187,28 +135,6 @@ describe("webhook", () => {
           assert.fail(err);
         }
       }
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      assert.equal(mocks.webhook.trigger.getCalls().length, 1);
-      assert.deepEqual(mocks.webhook.trigger.getCall(0).firstArg, {
-        drinks: "coffee",
-      });
-      assert.ok(mocks.core.setFailed.called);
-      assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-      assert.equal(mocks.core.setOutput.getCall(0).lastArg, false);
-      assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-    });
-
-    it("returns the failures from an incoming webhook", async () => {
-      mocks.core.getBooleanInput.withArgs("errors").returns(true);
-      mocks.core.getInput
-        .withArgs("webhook")
-        .returns("https://hooks.slack.com");
-      mocks.core.getInput.withArgs("webhook-type").returns("incoming-webhook");
-      mocks.core.getInput.withArgs("payload").returns("textt: oops");
-      mocks.webhook.incoming.rejects(
-        new Error("An HTTP protocol error occurred"),
-      );
-=======
       assert.equal(mocks.webhook.trigger.mock.callCount(), 1);
       assert.deepEqual(mocks.webhook.trigger.mock.calls[0].arguments[0], {
         drinks: "coffee",
@@ -227,7 +153,6 @@ describe("webhook", () => {
       mocks.webhook.incoming.mock.mockImplementation(async () => {
         throw new Error("An HTTP protocol error occurred");
       });
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       try {
         await send(mocks.core);
         assert.fail();
@@ -238,16 +163,6 @@ describe("webhook", () => {
           assert.fail(err);
         }
       }
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      assert.equal(mocks.webhook.incoming.getCalls().length, 1);
-      assert.deepEqual(mocks.webhook.incoming.getCall(0).firstArg, {
-        textt: "oops",
-      });
-      assert.ok(mocks.core.setFailed.called);
-      assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-      assert.equal(mocks.core.setOutput.getCall(0).lastArg, false);
-      assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-=======
       assert.equal(mocks.webhook.incoming.mock.callCount(), 1);
       assert.deepEqual(mocks.webhook.incoming.mock.calls[0].arguments[0], {
         textt: "oops",
@@ -256,7 +171,6 @@ describe("webhook", () => {
       assert.equal(mocks.core.setOutput.mock.calls[0].arguments[0], "ok");
       assert.equal(mocks.core.setOutput.mock.calls[0].arguments[1], false);
       assert.equal(mocks.core.setOutput.mock.calls[1].arguments[0], "response");
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
     });
   });
 

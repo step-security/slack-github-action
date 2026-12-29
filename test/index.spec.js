@@ -1,13 +1,7 @@
 import fs from "node:fs";
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-import webapi from "@slack/web-api";
-import webhook from "@slack/webhook";
-import sinon from "sinon";
-=======
 import { mock } from "node:test";
 import webapi from "@slack/web-api";
 import webhook from "@slack/webhook";
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
 
 /**
  * Hello experimenter! These tests are here to confirm that the happy paths keep
@@ -32,24 +26,6 @@ export class Mock {
    * @see {@link ../action.yml}
    */
   constructor() {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-    this.sandbox = sinon.createSandbox();
-    this.calls = this.sandbox.stub(webapi.WebClient.prototype, "apiCall");
-    this.core = {
-      debug: this.sandbox.stub(),
-      error: this.sandbox.stub(),
-      getInput: this.sandbox.stub(),
-      getBooleanInput: this.sandbox.stub(),
-      info: this.sandbox.stub(),
-      isDebug: this.sandbox.stub(),
-      setFailed: this.sandbox.stub(),
-      setOutput: this.sandbox.stub(),
-      setSecret: this.sandbox.stub(),
-      warning: this.sandbox.stub(),
-    };
-    this.fetch = this.sandbox.stub(globalThis, "fetch");
-    this.fs = this.sandbox.stub(fs);
-=======
     this.reset();
   }
 
@@ -91,7 +67,6 @@ export class Mock {
         encoding === "utf-8" ? this.files.get(file) : undefined,
       ),
     };
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
     this.webapi = {
       WebClient: function () {
         this.apiCall = () => ({
@@ -100,43 +75,6 @@ export class Mock {
       },
     };
     this.webhook = {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      incoming: this.sandbox.stub(webhook.IncomingWebhook.prototype, "send"),
-      trigger: this.sandbox.stub(webhook.WebhookTrigger.prototype, "send"),
-    };
-    this.core.getInput.withArgs("errors").returns("false");
-    this.core.getInput.withArgs("retries").returns("5");
-  }
-
-  /**
-   * Testing interface that removes internal state from existing stubs.
-   */
-  reset() {
-    this.sandbox.reset();
-    this.calls.resetHistory();
-    this.core.debug.reset();
-    this.core.error.reset();
-    this.core.getInput.reset();
-    this.core.getBooleanInput.reset();
-    this.core.info.reset();
-    this.core.isDebug.reset();
-    this.core.setFailed.reset();
-    this.core.setOutput.reset();
-    this.core.setSecret.reset();
-    this.core.warning.reset();
-    this.fetch.reset();
-    this.webapi = {
-      WebClient: function () {
-        this.apiCall = () => ({
-          ok: true,
-        });
-      },
-    };
-    this.webhook.incoming.resetHistory();
-    this.webhook.trigger.resetHistory();
-    this.core.getInput.withArgs("errors").returns("false");
-    this.core.getInput.withArgs("retries").returns("5");
-=======
       incoming: mock.method(
         webhook.IncomingWebhook.prototype,
         "send",
@@ -148,7 +86,6 @@ export class Mock {
         () => undefined,
       ),
     };
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
     process.env.SLACK_TOKEN = "";
     process.env.SLACK_WEBHOOK_URL = "";
   }

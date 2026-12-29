@@ -1,12 +1,6 @@
 import assert from "node:assert";
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-import { beforeEach, describe, it } from "node:test";
-import webapi from "@slack/web-api";
-import sinon from "sinon";
-=======
 import { beforeEach, describe, it, mock } from "node:test";
 import webapi from "@slack/web-api";
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
 import Client from "../src/client.js";
 import Config from "../src/config.js";
 import SlackError from "../src/errors.js";
@@ -52,11 +46,7 @@ describe("client", () => {
           method: "chat.postMessage",
         },
       };
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      mocks.core.getInput.withArgs("token").returns("xoxb-example-001");
-=======
       mocks.inputs.set("token", "xoxb-example-001");
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       try {
         await new Client().post(config);
         assert.fail("Failed to throw for missing input");
@@ -72,17 +62,10 @@ describe("client", () => {
 
   describe("api", async () => {
     it("uses arguments to send to a slack api method", async () => {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      const apis = sinon.stub().resolves({ ok: true });
-      const constructors = sinon
-        .stub(mocks.webapi, "WebClient")
-        .returns({ apiCall: apis });
-=======
       const apis = mock.fn(async () => ({ ok: true }));
       const constructors = mock.method(mocks.webapi, "WebClient", function () {
         this.apiCall = apis;
       });
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       /**
        * @type {Config}
        */
@@ -102,40 +85,15 @@ describe("client", () => {
         webapi: mocks.webapi,
       };
       await new Client().post(config);
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      assert.ok(constructors.calledWithNew());
-      assert.ok(
-        constructors.calledWith("xoxb-example-002", {
-=======
       assert.ok(constructors.mock.calls[0].target);
       assert.deepEqual(constructors.mock.calls[0].arguments, [
         "xoxb-example-002",
         {
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
           fetch: undefined,
           allowAbsoluteUrls: false,
           logger: config.logger,
           retryConfig: webapi.retryPolicies.fiveRetriesInFiveMinutes,
           slackApiUrl: undefined,
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-        }),
-      );
-      assert.ok(apis.calledOnce);
-      assert.ok(
-        apis.calledWith("pins.add", {
-          channel: "CHANNELHERE",
-          timestamp: "1234567890.000000",
-        }),
-      );
-      assert.ok(config.core.setOutput.calledWith("ok", true));
-    });
-
-    it("uses arguments to send to a custom api method", async () => {
-      const apis = sinon.stub().resolves({ done: true, response: "Infinite" });
-      const constructors = sinon
-        .stub(mocks.webapi, "WebClient")
-        .returns({ apiCall: apis });
-=======
         },
       ]);
       assert.equal(apis.mock.callCount(), 1);
@@ -157,7 +115,6 @@ describe("client", () => {
       const constructors = mock.method(mocks.webapi, "WebClient", function () {
         this.apiCall = apis;
       });
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       /**
        * @type {Config}
        */
@@ -180,40 +137,15 @@ describe("client", () => {
         webapi: mocks.webapi,
       };
       await new Client().post(config);
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      assert.ok(constructors.calledWithNew());
-      assert.ok(
-        constructors.calledWith("ollamapassword", {
-=======
       assert.ok(constructors.mock.calls[0].target);
       assert.deepEqual(constructors.mock.calls[0].arguments, [
         "ollamapassword",
         {
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
           fetch: undefined,
           allowAbsoluteUrls: false,
           logger: config.logger,
           retryConfig: webapi.retryPolicies.tenRetriesInAboutThirtyMinutes,
           slackApiUrl: "http://localhost:11434/api/",
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-        }),
-      );
-      assert.ok(apis.calledOnce);
-      assert.ok(
-        apis.calledWith("generate", {
-          model: "llama3.2",
-          prompt: "How many sides does a circle have?",
-          stream: false,
-        }),
-      );
-      assert.ok(config.core.setOutput.calledWith("ok", undefined));
-      assert.ok(
-        config.core.setOutput.calledWith(
-          "response",
-          JSON.stringify({ done: true, response: "Infinite" }),
-        ),
-      );
-=======
         },
       ]);
       assert.equal(apis.mock.callCount(), 1);
@@ -233,7 +165,6 @@ describe("client", () => {
         "response",
         JSON.stringify({ done: true, response: "Infinite" }),
       ]);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
     });
   });
 
@@ -253,36 +184,6 @@ describe("client", () => {
             thread_ts: "1234567890.000001",
           },
         };
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-        mocks.core.getInput.withArgs("method").returns("chat.postMessage");
-        mocks.core.getInput.withArgs("token").returns("xoxb-example");
-        mocks.core.getInput.withArgs("payload").returns(JSON.stringify(args));
-        mocks.calls.resolves(response);
-        await send(mocks.core);
-        assert.deepEqual(mocks.calls.getCall(0).firstArg, "chat.postMessage");
-        assert.deepEqual(mocks.calls.getCall(0).lastArg, args);
-        assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-        assert.equal(mocks.core.setOutput.getCall(0).lastArg, true);
-        assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-        assert.equal(
-          mocks.core.setOutput.getCall(1).lastArg,
-          JSON.stringify(response),
-        );
-        assert.equal(mocks.core.setOutput.getCall(2).firstArg, "channel_id");
-        assert.equal(mocks.core.setOutput.getCall(2).lastArg, "C0123456789");
-        assert.equal(mocks.core.setOutput.getCall(3).firstArg, "thread_ts");
-        assert.equal(
-          mocks.core.setOutput.getCall(3).lastArg,
-          "1234567890.000001",
-        );
-        assert.equal(mocks.core.setOutput.getCall(4).firstArg, "ts");
-        assert.equal(
-          mocks.core.setOutput.getCall(4).lastArg,
-          "1234567890.000002",
-        );
-        assert.equal(mocks.core.setOutput.getCall(5).firstArg, "time");
-        assert.equal(mocks.core.setOutput.getCalls().length, 6);
-=======
         mocks.inputs.set("method", "chat.postMessage");
         mocks.inputs.set("token", "xoxb-example");
         mocks.inputs.set("payload", JSON.stringify(args));
@@ -326,7 +227,6 @@ describe("client", () => {
         );
         assert.equal(mocks.core.setOutput.mock.calls[5].arguments[0], "time");
         assert.equal(mocks.core.setOutput.mock.callCount(), 6);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       } catch (err) {
         console.error(err);
         assert.fail("Unexpected error when calling the method");
@@ -347,26 +247,6 @@ describe("client", () => {
             created: 1730425428,
           },
         };
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-        mocks.core.getInput.withArgs("method").returns("chat.postMessage");
-        mocks.core.getInput.withArgs("token").returns("xoxb-example");
-        mocks.core.getInput.withArgs("payload").returns(JSON.stringify(args));
-        mocks.calls.resolves(response);
-        await send(mocks.core);
-        assert.deepEqual(mocks.calls.getCall(0).firstArg, "chat.postMessage");
-        assert.deepEqual(mocks.calls.getCall(0).lastArg, args);
-        assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-        assert.equal(mocks.core.setOutput.getCall(0).lastArg, true);
-        assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-        assert.equal(
-          mocks.core.setOutput.getCall(1).lastArg,
-          JSON.stringify(response),
-        );
-        assert.equal(mocks.core.setOutput.getCall(2).firstArg, "channel_id");
-        assert.equal(mocks.core.setOutput.getCall(2).lastArg, "C0101010101");
-        assert.equal(mocks.core.setOutput.getCall(3).firstArg, "time");
-        assert.equal(mocks.core.setOutput.getCalls().length, 4);
-=======
         mocks.inputs.set("method", "chat.postMessage");
         mocks.inputs.set("token", "xoxb-example");
         mocks.inputs.set("payload", JSON.stringify(args));
@@ -397,7 +277,6 @@ describe("client", () => {
         );
         assert.equal(mocks.core.setOutput.mock.calls[3].arguments[0], "time");
         assert.equal(mocks.core.setOutput.mock.callCount(), 4);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       } catch (err) {
         console.error(err);
         assert.fail("Unexpected error when calling the method");
@@ -416,23 +295,6 @@ describe("client", () => {
           ok: true,
           files: [{ id: "F0000000001", created: 1234567890 }],
         };
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-        mocks.core.getInput.withArgs("method").returns("files.uploadV2");
-        mocks.core.getInput.withArgs("token").returns("xoxp-example");
-        mocks.core.getInput.withArgs("payload").returns(JSON.stringify(args));
-        mocks.calls.resolves(response);
-        await send(mocks.core);
-        assert.deepEqual(mocks.calls.getCall(0).lastArg, args);
-        assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-        assert.equal(mocks.core.setOutput.getCall(0).lastArg, true);
-        assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-        assert.equal(
-          mocks.core.setOutput.getCall(1).lastArg,
-          JSON.stringify(response),
-        );
-        assert.equal(mocks.core.setOutput.getCall(2).firstArg, "time");
-        assert.equal(mocks.core.setOutput.getCalls().length, 3);
-=======
         mocks.inputs.set("method", "files.uploadV2");
         mocks.inputs.set("token", "xoxp-example");
         mocks.inputs.set("payload", JSON.stringify(args));
@@ -451,7 +313,6 @@ describe("client", () => {
         );
         assert.equal(mocks.core.setOutput.mock.calls[2].arguments[0], "time");
         assert.equal(mocks.core.setOutput.mock.callCount(), 3);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       } catch (err) {
         console.error(err);
         assert.fail("Unexpected error when calling the method");
@@ -463,27 +324,6 @@ describe("client", () => {
     it("errors when the request to the api cannot be sent correct", async () => {
       const response = new Error("Something bad happened!");
       try {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-        mocks.core.getInput.reset();
-        mocks.core.getBooleanInput.withArgs("errors").returns(true);
-        mocks.core.getInput.withArgs("method").returns("chat.postMessage");
-        mocks.core.getInput.withArgs("token").returns("xoxb-example");
-        mocks.core.getInput.withArgs("payload").returns(`"text": "hello"`);
-        mocks.calls.rejects(new webapi.WebAPIRequestError(response));
-        await send(mocks.core);
-        assert.fail("Expected an error but none was found");
-      } catch (_err) {
-        assert.ok(mocks.core.setFailed.called);
-        assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-        assert.equal(mocks.core.setOutput.getCall(0).lastArg, false);
-        assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-        assert.deepEqual(
-          mocks.core.setOutput.getCall(1).lastArg,
-          JSON.stringify(response),
-        );
-        assert.equal(mocks.core.setOutput.getCall(2).firstArg, "time");
-        assert.equal(mocks.core.setOutput.getCalls().length, 3);
-=======
         mocks.inputs.clear();
         mocks.booleanInputs.set("errors", true);
         mocks.inputs.set("method", "chat.postMessage");
@@ -508,7 +348,6 @@ describe("client", () => {
         );
         assert.equal(mocks.core.setOutput.mock.calls[2].arguments[0], "time");
         assert.equal(mocks.core.setOutput.mock.callCount(), 3);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       }
     });
 
@@ -522,25 +361,6 @@ describe("client", () => {
         { ok: false, error: "unknown_http_method" },
       );
       try {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-        mocks.core.getInput.withArgs("method").returns("chat.postMessage");
-        mocks.core.getInput.withArgs("token").returns("xoxb-example");
-        mocks.core.getInput.withArgs("payload").returns(`"text": "hello"`);
-        mocks.calls.rejects(response);
-        await send(mocks.core);
-        assert.fail("Expected an error but none was found");
-      } catch (_err) {
-        assert.strictEqual(mocks.core.setFailed.called, false);
-        assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-        assert.equal(mocks.core.setOutput.getCall(0).lastArg, false);
-        assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-        assert.equal(
-          JSON.parse(mocks.core.setOutput.getCall(1).lastArg).statusCode,
-          500,
-        );
-        assert.equal(mocks.core.setOutput.getCall(2).firstArg, "time");
-        assert.equal(mocks.core.setOutput.getCalls().length, 3);
-=======
         mocks.inputs.set("method", "chat.postMessage");
         mocks.inputs.set("token", "xoxb-example");
         mocks.inputs.set("payload", `"text": "hello"`);
@@ -564,34 +384,12 @@ describe("client", () => {
         );
         assert.equal(mocks.core.setOutput.mock.calls[2].arguments[0], "time");
         assert.equal(mocks.core.setOutput.mock.callCount(), 3);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       }
     });
 
     it("errors when the payload arguments are invalid for the api", async () => {
       const response = { ok: false, error: "missing_channel" };
       try {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-        mocks.core.getInput.reset();
-        mocks.core.getBooleanInput.withArgs("errors").returns(true);
-        mocks.core.getInput.withArgs("method").returns("chat.postMessage");
-        mocks.core.getInput.withArgs("token").returns("xoxb-example");
-        mocks.core.getInput.withArgs("payload").returns(`"text": "hello"`);
-        mocks.calls.rejects(new webapi.WebAPIPlatformError(response));
-        await send(mocks.core);
-        assert.fail("Expected an error but none was found");
-      } catch (_err) {
-        assert.ok(mocks.core.setFailed.called);
-        assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-        assert.equal(mocks.core.setOutput.getCall(0).lastArg, false);
-        assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-        assert.deepEqual(
-          mocks.core.setOutput.getCall(1).lastArg,
-          JSON.stringify(response),
-        );
-        assert.equal(mocks.core.setOutput.getCall(2).firstArg, "time");
-        assert.equal(mocks.core.setOutput.getCalls().length, 3);
-=======
         mocks.inputs.clear();
         mocks.booleanInputs.set("errors", true);
         mocks.inputs.set("method", "chat.postMessage");
@@ -616,32 +414,12 @@ describe("client", () => {
         );
         assert.equal(mocks.core.setOutput.mock.calls[2].arguments[0], "time");
         assert.equal(mocks.core.setOutput.mock.callCount(), 3);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       }
     });
 
     it("returns the api error and details without a exit failing", async () => {
       const response = { ok: false, error: "missing_channel" };
       try {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-        mocks.core.getInput.withArgs("method").returns("chat.postMessage");
-        mocks.core.getInput.withArgs("token").returns("xoxb-example");
-        mocks.core.getInput.withArgs("payload").returns(`"text": "hello"`);
-        mocks.calls.rejects(new webapi.WebAPIPlatformError(response));
-        await send(mocks.core);
-        assert.fail("Expected an error but none was found");
-      } catch (_err) {
-        assert.strictEqual(mocks.core.setFailed.called, false);
-        assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-        assert.equal(mocks.core.setOutput.getCall(0).lastArg, false);
-        assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-        assert.deepEqual(
-          mocks.core.setOutput.getCall(1).lastArg,
-          JSON.stringify(response),
-        );
-        assert.equal(mocks.core.setOutput.getCall(2).firstArg, "time");
-        assert.equal(mocks.core.setOutput.getCalls().length, 3);
-=======
         mocks.inputs.set("method", "chat.postMessage");
         mocks.inputs.set("token", "xoxb-example");
         mocks.inputs.set("payload", `"text": "hello"`);
@@ -664,31 +442,11 @@ describe("client", () => {
         );
         assert.equal(mocks.core.setOutput.mock.calls[2].arguments[0], "time");
         assert.equal(mocks.core.setOutput.mock.callCount(), 3);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       }
     });
 
     it("errors if rate limit responses are returned after retries", async () => {
       try {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-        mocks.core.getInput.withArgs("method").returns("chat.postMessage");
-        mocks.core.getInput.withArgs("token").returns("xoxb-example");
-        mocks.core.getInput.withArgs("payload").returns(`"text": "hello"`);
-        mocks.calls.rejects(new webapi.WebAPIRateLimitedError(12));
-        await send(mocks.core);
-        assert.fail("Expected an error but none was found");
-      } catch (_err) {
-        assert.strictEqual(mocks.core.setFailed.called, false);
-        assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-        assert.equal(mocks.core.setOutput.getCall(0).lastArg, false);
-        assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-        assert.equal(
-          JSON.parse(mocks.core.setOutput.getCall(1).lastArg).retryAfter,
-          12,
-        );
-        assert.equal(mocks.core.setOutput.getCall(2).firstArg, "time");
-        assert.equal(mocks.core.setOutput.getCalls().length, 3);
-=======
         mocks.inputs.set("method", "chat.postMessage");
         mocks.inputs.set("token", "xoxb-example");
         mocks.inputs.set("payload", `"text": "hello"`);
@@ -712,7 +470,6 @@ describe("client", () => {
         );
         assert.equal(mocks.core.setOutput.mock.calls[2].arguments[0], "time");
         assert.equal(mocks.core.setOutput.mock.callCount(), 3);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       }
     });
   });

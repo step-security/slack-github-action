@@ -1,9 +1,6 @@
 import assert from "node:assert";
 import { beforeEach, describe, it } from "node:test";
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-=======
 import webapi from "@slack/web-api";
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
 import send from "../src/send.js";
 import { mocks } from "./index.spec.js";
 
@@ -23,24 +20,6 @@ describe("send", () => {
 
   describe("techniques", async () => {
     it("webhook trigger", async () => {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      mocks.core.getInput
-        .withArgs("webhook")
-        .returns("https://hooks.slack.com");
-      mocks.core.getInput.withArgs("webhook-type").returns("webhook-trigger");
-      mocks.core.getInput.withArgs("payload").returns('"greetings": "hello"');
-      mocks.webhook.trigger.resolves({ ok: true });
-      await send(mocks.core);
-      assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-      assert.equal(mocks.core.setOutput.getCall(0).lastArg, true);
-      assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-      assert.equal(
-        mocks.core.setOutput.getCall(1).lastArg,
-        JSON.stringify({ ok: true }),
-      );
-      assert.equal(mocks.core.setOutput.getCall(2).firstArg, "time");
-      assert.ok(mocks.core.setOutput.getCall(2).lastArg >= 0);
-=======
       mocks.inputs.set("webhook", "https://hooks.slack.com");
       mocks.inputs.set("webhook-type", "webhook-trigger");
       mocks.inputs.set("payload", '"greetings": "hello"');
@@ -55,27 +34,10 @@ describe("send", () => {
       );
       assert.equal(mocks.core.setOutput.mock.calls[2].arguments[0], "time");
       assert.ok(mocks.core.setOutput.mock.calls[2].arguments[1] >= 0);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
     });
 
     it("token", async () => {
       process.env.SLACK_WEBHOOK_URL = "https://example.com"; // https://github.com/slackapi/slack-github-action/issues/373
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      mocks.calls.resolves({ ok: true });
-      mocks.core.getInput.withArgs("method").returns("chat.postMessage");
-      mocks.core.getInput.withArgs("token").returns("xoxb-example");
-      mocks.core.getInput.withArgs("payload").returns('"text": "hello"');
-      await send(mocks.core);
-      assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-      assert.equal(mocks.core.setOutput.getCall(0).lastArg, true);
-      assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-      assert.equal(
-        mocks.core.setOutput.getCall(1).lastArg,
-        JSON.stringify({ ok: true }),
-      );
-      assert.equal(mocks.core.setOutput.getCall(2).firstArg, "time");
-      assert.ok(mocks.core.setOutput.getCall(2).lastArg >= 0);
-=======
       mocks.calls.mock.mockImplementation(async () => ({ ok: true }));
       mocks.inputs.set("method", "chat.postMessage");
       mocks.inputs.set("token", "xoxb-example");
@@ -90,29 +52,10 @@ describe("send", () => {
       );
       assert.equal(mocks.core.setOutput.mock.calls[2].arguments[0], "time");
       assert.ok(mocks.core.setOutput.mock.calls[2].arguments[1] >= 0);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
     });
 
     it("incoming webhook", async () => {
       process.env.SLACK_TOKEN = "xoxb-example"; // https://github.com/slackapi/slack-github-action/issues/373
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-      mocks.core.getInput
-        .withArgs("webhook")
-        .returns("https://hooks.slack.com");
-      mocks.core.getInput.withArgs("webhook-type").returns("incoming-webhook");
-      mocks.core.getInput.withArgs("payload").returns('"text": "hello"');
-      mocks.webhook.incoming.resolves({ text: "ok" });
-      await send(mocks.core);
-      assert.equal(mocks.core.setOutput.getCall(0).firstArg, "ok");
-      assert.equal(mocks.core.setOutput.getCall(0).lastArg, true);
-      assert.equal(mocks.core.setOutput.getCall(1).firstArg, "response");
-      assert.equal(
-        mocks.core.setOutput.getCall(1).lastArg,
-        JSON.stringify("ok"),
-      );
-      assert.equal(mocks.core.setOutput.getCall(2).firstArg, "time");
-      assert.ok(mocks.core.setOutput.getCall(2).lastArg >= 0);
-=======
       mocks.inputs.set("webhook", "https://hooks.slack.com");
       mocks.inputs.set("webhook-type", "incoming-webhook");
       mocks.inputs.set("payload", '"text": "hello"');
@@ -182,7 +125,6 @@ describe("send", () => {
       await assert.rejects(send(mocks.core));
       assert.ok(mocks.core.setFailed.mock.callCount() > 0);
       assert.strictEqual(mocks.core.warning.mock.callCount(), 0);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
     });
   });
 });

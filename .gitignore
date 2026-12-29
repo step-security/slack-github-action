@@ -1,9 +1,3 @@
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-=======
-# Build artifacts
-dist
-
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
 # Development dependencies
 node_modules
 
@@ -12,7 +6,4 @@ node_modules
 
 # Testing remnants
 coverage.txt
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
 .idea
-=======
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b

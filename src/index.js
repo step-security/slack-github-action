@@ -1,5 +1,4 @@
 import * as core from "@actions/core";
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
 import axios from "axios";
 // biome-ignore lint/style/useNodejsImportProtocol: keep consistent with upstream
 import fs from "fs";
@@ -53,19 +52,12 @@ async function validateSubscription() {
     core.info("Timeout or API not reachable. Continuing to next step.");
   }
 }
-=======
-import send from "./send.js";
-
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
 /**
  * Invoke the Slack GitHub Action job from this file but export actual logic
  * from the send.js file for testing purposes.
  */
 try {
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
   await validateSubscription();
-=======
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
   await send(core);
 } catch (error) {
   if (error instanceof Error) {

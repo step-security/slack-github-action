@@ -19,10 +19,7 @@ export default async function send(core) {
       core.setFailed(error);
       throw new SlackError(core, error);
     }
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
-=======
     core.warning(`Failed to send the request: ${error.message}`);
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
   }
 }
 

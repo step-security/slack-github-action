@@ -14,11 +14,7 @@ jobs:
           persist-credentials: false
 
       - name: Validate the manifest
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
         uses: step-security/slack-github-action/cli@v4
-=======
-        uses: slackapi/slack-github-action/cli@v4.1.0
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
         with:
           command: "manifest validate --app ${{ vars.SLACK_APP_ID }}"
           token: ${{ secrets.SLACK_SERVICE_TOKEN }}

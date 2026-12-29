@@ -13,11 +13,7 @@ jobs:
     steps:
       - name: Create a new Slack channel for communications
         id: conversation
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
         uses: step-security/slack-github-action@v4
-=======
-        uses: slackapi/slack-github-action@v4.1.0
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
         with:
           errors: true
           method: conversations.create # https://docs.slack.dev/reference/methods/conversations.create/
@@ -26,11 +22,7 @@ jobs:
             name: issue-${{ github.event.issue.number }}
 
       - name: Send the issue link into the Slack channel
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
         uses: step-security/slack-github-action@v4
-=======
-        uses: slackapi/slack-github-action@v4.1.0
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
         with:
           errors: true
           method: chat.postMessage # https://docs.slack.dev/reference/methods/chat.postMessage/
@@ -41,11 +33,7 @@ jobs:
 
       - name: Gather information of those to add
         id: members
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
         uses: step-security/slack-github-action@v4
-=======
-        uses: slackapi/slack-github-action@v4.1.0
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
         with:
           errors: true
           method: usergroups.users.list # https://docs.slack.dev/reference/methods/usergroups.users.list/
@@ -59,11 +47,7 @@ jobs:
           echo "SLACK_USERGROUP_USER_IDS=$SLACK_USERGROUP_USER_IDS" >> $GITHUB_ENV
 
       - name: Add the usergroup to the channel
-<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
         uses: step-security/slack-github-action@v4
-=======
-        uses: slackapi/slack-github-action@v4.1.0
->>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
         with:
           errors: true
           method: conversations.invite # https://docs.slack.dev/reference/methods/conversations.invite/
