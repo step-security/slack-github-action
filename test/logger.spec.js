@@ -11,7 +11,11 @@ describe("logger", () => {
 
   describe("level", () => {
     it("debug", () => {
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
       mocks.core.isDebug.returns(true);
+=======
+      mocks.core.isDebug.mock.mockImplementation(() => true);
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       const { logger } = new Logger(mocks.core);
       const actual = logger.getLevel();
       const expected = LogLevel.DEBUG;
@@ -19,7 +23,11 @@ describe("logger", () => {
     });
 
     it("info", () => {
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
       mocks.core.isDebug.returns(false);
+=======
+      mocks.core.isDebug.mock.mockImplementation(() => false);
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       const { logger } = new Logger(mocks.core);
       const actual = logger.getLevel();
       const expected = LogLevel.INFO;

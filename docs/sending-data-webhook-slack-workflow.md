@@ -1,3 +1,5 @@
+[![StepSecurity Maintained Action](https://raw.githubusercontent.com/step-security/maintained-actions-assets/main/assets/maintained-action-banner.png)](https://docs.stepsecurity.io/actions/stepsecurity-maintained-actions)
+
 # Sending data via a webhook to start a Slack workflow
 
 :::info[This technique requires [a Slack paid plan](https://slack.com/pricing) to use Workflow Builder.]
@@ -84,19 +86,17 @@ The `payload-delimiter` option will flatten the input payload using the provided
 
 Reference to the flattening implementation is available for exploration from within the [`flat`](https://www.npmjs.com/package/flat) package.
 
-
 ## Expected outputs
 
 The technique, like all Slack Github Action techniques, [outputs values](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/passing-information-between-jobs) that can be used as inputs in following steps of a GitHub workflow.
 
 The following outputs are returned with each of the techniques:
 
-| Output | Type  | Description|
-|---|---|---|
-|`time` | `number` | The Unix [epoch time](https://en.wikipedia.org/wiki/Unix_time) that the step completed.
-| `ok` | `boolean` | If the request completed with success.
-| `response` | `string` | The [response](/apis/web-api/#responses) from the request as stringified JSON.
-
+| Output     | Type      | Description                                                                             |
+| ---------- | --------- | --------------------------------------------------------------------------------------- |
+| `time`     | `number`  | The Unix [epoch time](https://en.wikipedia.org/wiki/Unix_time) that the step completed. |
+| `ok`       | `boolean` | If the request completed with success.                                                  |
+| `response` | `string`  | The [response](/apis/web-api/#responses) from the request as stringified JSON.          |
 
 ## Example workflows
 
@@ -110,25 +110,25 @@ This example uses data from a payload file to [send a message](/tools/deno-slack
 Payload file being sent
 
 ```js reference
-https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/builds.data.json
+https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/builds.data.json
 ```
 
 GitHub Actions workflow
 
 ```js reference
-https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/builds.gha.yml
+https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/builds.gha.yml
 ```
 
 Slack app manifest
 
 ```js reference
-https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/builds.manifest.json
+https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/builds.manifest.json
 ```
 
 Slack webhook trigger
 
 ```js reference
-https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/builds.trigger.json
+https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/builds.trigger.json
 ```
 
 </details>
@@ -147,19 +147,19 @@ This example uses [Slack functions](/tools/deno-slack-sdk/guides/creating-slack-
 GitHub Actions workflow
 
 ```js reference
-https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/announcements.gha.yml
+https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/announcements.gha.yml
 ```
 
 Slack app manifest
 
 ```js reference
-https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/announcements.manifest.json
+https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/announcements.manifest.json
 ```
 
 Slack webhook trigger
 
 ```js reference
-https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/announcements.trigger.json
+https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/announcements.trigger.json
 ```
 
 </details>
@@ -174,19 +174,19 @@ This example uses the default GitHub event [context](https://github.com/actions/
 GitHub Actions workflow
 
 ```js reference
-https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/topic.gha.yml
+https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/topic.gha.yml
 ```
 
 Slack app manifest
 
 ```js reference
-https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/topic.manifest.json
+https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/topic.manifest.json
 ```
 
 Slack webhook trigger
 
 ```js reference
-https://github.com/step-security/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/topic.trigger.json
+https://github.com/slackapi/slack-github-action/blob/main/example-workflows/Technique_1_Slack_Workflow_Builder/topic.trigger.json
 ```
 
 </details>

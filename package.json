@@ -1,6 +1,11 @@
 {
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
   "name": "slack-github-action",
   "version": "4.0.0",
+=======
+  "name": "@slack/slack-github-action",
+  "version": "4.1.0",
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
   "private": true,
   "description": "The official Slack GitHub Action. Use this to send data into your Slack workspace",
   "main": "dist/index.js",
@@ -12,6 +17,7 @@
   "type": "module",
   "scripts": {
     "build": "ncc build src/index.js --license licenses.txt --source-map",
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
     "check": "tsc --noemit --project ./jsconfig.json",
     "dev": "act public --eventpath .github/resources/.actions/event.json --secret-file .github/resources/.env --platform ubuntu-latest=node:24 --container-architecture linux/amd64",
     "docs": "TAG=\"v$(npm pkg get version | jq -r)\" && grep -rl 'step-security/slack-github-action@v' ./docs ./example-workflows | xargs sed -i \"s|step-security/slack-github-action@v.*|step-security/slack-github-action@${TAG}|g\" && grep -rl 'step-security/slack-github-action/cli@v' ./docs ./example-workflows | xargs sed -i \"s|step-security/slack-github-action/cli@v.*|step-security/slack-github-action/cli@${TAG}|g\"",
@@ -22,6 +28,20 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/step-security/slack-github-action.git"
+=======
+    "changeset": "npx @changesets/cli",
+    "check": "tsc --noemit --project ./jsconfig.json",
+    "dev": "act public --eventpath .github/resources/.actions/event.json --secret-file .github/resources/.env --platform ubuntu-latest=node:24 --container-architecture linux/amd64",
+    "docs": "TAG=\"v$(npm pkg get version | jq -r)\" && grep -rl 'slackapi/slack-github-action@v' ./docs ./example-workflows | xargs sed -i \"s|slackapi/slack-github-action@v.*|slackapi/slack-github-action@${TAG}|g\" && grep -rl 'slackapi/slack-github-action/cli@v' ./docs ./example-workflows | xargs sed -i \"s|slackapi/slack-github-action/cli@v.*|slackapi/slack-github-action/cli@${TAG}|g\"",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "test": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=test/coverage.txt test/*.spec.js",
+    "version": "npm run changeset version && npm install && npm run docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/slackapi/slack-github-action.git"
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
   },
   "keywords": [
     "slack",
@@ -29,15 +49,23 @@
     "action",
     "workflow"
   ],
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
   "author": "step-security",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/step-security/slack-github-action/issues"
+=======
+  "author": "Slack Technologies, LLC",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/slackapi/slack-github-action/issues"
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
   },
   "engines": {
     "node": ">=24.11.0",
     "npm": ">=11.6.1"
   },
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
   "homepage": "https://github.com/step-security/slack-github-action#readme",
   "dependencies": {
     "@actions/core": "^3.0.0",
@@ -50,11 +78,25 @@
     "js-yaml": "^5.2.1",
     "markup-js": "^1.5.21",
     "undici": "^8.7.0"
+=======
+  "homepage": "https://docs.slack.dev/tools/slack-github-action/",
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "@slack/logger": "^5.0.0",
+    "@slack/web-api": "^8.5.0",
+    "@slack/webhook": "^8.1.0",
+    "flat": "^6.0.1",
+    "js-yaml": "^5.5.0",
+    "markup-js": "^1.5.21",
+    "undici": "^7.30.2"
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
   },
   "overrides": {
     "undici-types": "$undici"
   },
   "devDependencies": {
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
     "@biomejs/biome": "^2.5.4",
     "@types/flat": "^5.0.5",
     "@types/js-yaml": "^4.0.9",
@@ -63,6 +105,14 @@
     "@types/sinon": "^22.0.0",
     "@vercel/ncc": "^0.44.1",
     "sinon": "^22.0.0",
+=======
+    "@biomejs/biome": "^2.6.8",
+    "@changesets/cli": "^3.0.3",
+    "@types/js-yaml": "^4.0.9",
+    "@types/markup-js": "^1.5.0",
+    "@types/node": "^24.19.2",
+    "@vercel/ncc": "^0.45.0",
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
     "typescript": "^7.0.2"
   }
 }

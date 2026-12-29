@@ -1,3 +1,5 @@
+[![StepSecurity Maintained Action](https://raw.githubusercontent.com/step-security/maintained-actions-assets/main/assets/maintained-action-banner.png)](https://docs.stepsecurity.io/actions/stepsecurity-maintained-actions)
+
 # Resources during testing and development
 
 For a quick development experience and fast testing setup, the app needed with
@@ -22,6 +24,7 @@ Configurations for the Slack app and workflow, and the GitHub Actions workflow
 are found in the following files:
 
 - Slack app setup: [`.github/resources/.slack/manifest.json`][slacktion]
+- GitHub Actions steps: [`.github/workflows/develop.yml`][develop]
 
 > **Note:** During CLI integration tests, `.github/resources/.slack` is moved to
 > `.slack` at the project root so the Slack CLI can discover the app manifest.
@@ -93,6 +96,8 @@ Run the workflow to post messages without pushing changes upstream.
 - An installation of [`nektos/act`](https://github.com/nektos/act)
 - A running instance of [Docker](https://www.docker.com)
 
+The saved `develop.yml` workflows use the same `webhook` and `method` examples
+but skip tests that happen during upstream checks:
 
 ```sh
 $ cp .env.example .env  # Create credentials
@@ -119,6 +124,14 @@ $ npm run dev  # Test techniques
 
 ## Configuring different things
 
+### Updating the workflow
+
+The `develop.yml` file contains the workflow used for testing. Updates to these
+steps can be made to test various functionalities and edge cases.
+
+The same applies to test workflows in the `test.yml` file! However, some hope of
+keeping examples in the `README.md` similar to the tests could be neat.
+
 ### Changing secrets
 
 To use `${{ secrets.* }}` in the workflow, add more environment variable values
@@ -132,6 +145,7 @@ of the `.github/resources/.actions/event.json` file.
 Reference: https://docs.github.com/en/webhooks/webhook-events-and-payloads
 
 [cli]: https://docs.slack.dev/tools/slack-cli/
+[develop]: ../workflows/develop.yml
 [manifest]: https://docs.slack.dev/app-manifests/
-[secrets]: https://github.com/step-security/slack-github-action/settings/secrets/actions
+[secrets]: https://github.com/slackapi/slack-github-action/settings/secrets/actions
 [slacktion]: ./.slack/manifest.json

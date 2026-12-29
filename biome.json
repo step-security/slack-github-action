@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
     "includes": [
       "**",
       "!**/*.json",
@@ -9,6 +10,9 @@
       "!node_modules",
       "!test/content.spec.js"
     ],
+=======
+    "includes": ["**", "!**/*.json", "!.changeset", "!coverage", "!dist"],
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
     "ignoreUnknown": true
   },
   "formatter": {
@@ -17,7 +21,11 @@
   "linter": {
     "enabled": true,
     "rules": {
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
       "recommended": true,
+=======
+      "preset": "recommended",
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
       "style": {
         "noParameterAssign": "error",
         "useAsConstAssertion": "error",

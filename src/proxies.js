@@ -19,6 +19,12 @@ export function fetch(config, destination) {
 /**
  * Return a configured proxy agent dispatcher to the request destination.
  *
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
+=======
+ * @see {@link https://github.com/slackapi/slack-github-action/pull/132}
+ * @see {@link https://github.com/slackapi/slack-github-action/pull/205}
+ *
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
  * @param {import("./config.js").default} config
  * @param {string?} [destination] - The request destination to proxy towards.
  * @returns {ProxyAgent | undefined}

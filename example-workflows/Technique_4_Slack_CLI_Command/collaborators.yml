@@ -25,7 +25,11 @@ jobs:
 
       - name: Look up the Slack user by email
         id: email
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
         uses: step-security/slack-github-action/cli@v4
+=======
+        uses: slackapi/slack-github-action@v4.1.0
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
         with:
           method: users.lookupByEmail # https://docs.slack.dev/reference/methods/users.lookupByEmail/
           token: ${{ secrets.SLACK_BOT_TOKEN }}
@@ -42,14 +46,22 @@ jobs:
 
       - name: Add or remove the collaborator
         if: ${{ steps.email.outputs.ok }}
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
         uses: step-security/slack-github-action/cli@v4
+=======
+        uses: slackapi/slack-github-action/cli@v4.1.0
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
         with:
           command: "collaborators ${{ inputs.add && 'add' || 'remove' }} ${{ inputs.email }} --app ${{ vars.SLACK_APP_ID }}"
           token: ${{ secrets.SLACK_SERVICE_TOKEN }}
 
       - name: Post a confirmation message
         if: ${{ steps.email.outputs.ok }}
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
         uses: step-security/slack-github-action/cli@v4
+=======
+        uses: slackapi/slack-github-action@v4.1.0
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
         with:
           errors: true
           method: chat.postMessage # https://docs.slack.dev/reference/methods/chat.postMessage/

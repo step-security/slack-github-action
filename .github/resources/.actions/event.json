@@ -1,10 +1,17 @@
 {
   "pull_request": {
     "title": "Bump actions/checkout from 3 to 4",
+<<<<<<< a888b435b68f24f08cf39f628dc06731a2dfa16e
     "html_url": "https://github.com/step-security/slack-github-action/pull/238"
   },
   "repository": {
     "full_name": "step-security/slack-github-action"
+=======
+    "html_url": "https://github.com/slackapi/slack-github-action/pull/238"
+  },
+  "repository": {
+    "full_name": "slackapi/slack-github-action"
+>>>>>>> 400bd280776ba1ecb1332ec3d66e3abb07786e0b
   },
   "sender": {
     "login": "dependabot"
