@@ -1,3 +1,5 @@
+[![StepSecurity Maintained Action](https://raw.githubusercontent.com/step-security/maintained-actions-assets/main/assets/maintained-action-banner.png)](https://docs.stepsecurity.io/actions/stepsecurity-maintained-actions)
+
 # Technique 3: Slack incoming webhook
 
 This technique uses this Action to post a message to a channel or direct message
@@ -11,6 +13,7 @@ or be formatted with [Block Kit][block-kit] to build visual components.
 ## Setup
 
 For details on how to setup this technique in GitHub Actions, read the [setup][setup] section of the docs.
+
 ## Example workflows
 
 1. [Post an inline text message](#post-an-inline-text-message)

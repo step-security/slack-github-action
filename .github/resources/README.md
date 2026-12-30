@@ -93,7 +93,6 @@ Run the workflow to post messages without pushing changes upstream.
 - An installation of [`nektos/act`](https://github.com/nektos/act)
 - A running instance of [Docker](https://www.docker.com)
 
-
 ```sh
 $ cp .env.example .env  # Create credentials
 $ vim .env              # Update credentials

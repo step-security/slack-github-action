@@ -5,8 +5,8 @@
   "action_type": "node",
   "upstream": {
     "repository": "slackapi/slack-github-action",
-    "synced_tag": "v4.0.0",
-    "synced_commit": "dcb1066f776dd043e64d0e8ba94ca15cc7e1875d",
+    "synced_tag": "v4.1.0",
+    "synced_commit": "0bc3581177d9a0f8d555e07689384b376528e8fa",
     "archived": false
   },
   "build": {
